@@ -1,0 +1,11 @@
+# Datos de la mina y credenciales: nunca se suben
+data/
+.env
+*.csv
+*.parquet
+*.dump
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
