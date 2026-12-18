@@ -30,6 +30,10 @@ El peso medido (`toneladas_reales`) tiene dos cimas: una grande, entre 220 y 255
 
 ![Histogramas del peso medido y del registrado](graficos/histograma_pesos.png)
 
+La cima corta se ve aún más clara en la diferencia entre los dos pesos (medido − registrado). Lo normal es una diferencia positiva, de unas +25 t, porque el camión lleva más de lo registrado. La cima corta forma un grupo aparte, entre −115 y −15 t: viajes que pesan mucho menos de lo registrado.
+
+![Diferencia entre peso medido y registrado, con la cima corta marcada](graficos/diferencia_pesos.png)
+
 Al separar los viajes por pala, la cima corta es casi toda de **FR01, que carga en Botadero Ripios: 200 de sus 206 viajes (97 %)**. FR01 y Botadero Ripios son exactamente los mismos viajes.
 
 ![La cima corta del peso medido es casi toda de FR01](graficos/cima_corta.png)
