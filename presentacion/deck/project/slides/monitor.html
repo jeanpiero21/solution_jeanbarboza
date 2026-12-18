@@ -1,0 +1,25 @@
+<section id="monitor" class="alt foot-pad" lang="es" data-transition="fade">
+<div class="head">
+<p class="eyebrow">La solución</p>
+<h2>Un monitor que avisa cuando un dato deja de ser creíble</h2>
+</div>
+<div class="flow">
+<p class="step">Datos del mes</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step">Simulador</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step">Base del monitor</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step step-on">Detector, cada hora</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step">Página web</p>
+</div>
+<table class="rules">
+<tr><th style="width:22%">Aviso</th><th style="width:50%">Cuándo salta</th><th style="width:28%">En el mes</th></tr>
+<tr><td><b>Caudal en cero</b></td><td>En una hora, el camión se mueve y más del 90 % de sus lecturas marca 0</td><td>1 aviso · CA04</td></tr>
+<tr><td><b>Combustible no cuadra</b></td><td>En una hora, el contador y el caudal difieren más de 50 %</td><td>10 avisos · CA13 y CA23</td></tr>
+<tr><td><b>Peso no coincide</b></td><td>3 viajes del mismo turno, pala y destino registran 20 t o más por encima de lo medido</td><td>25 avisos · FR01 y CF06</td></tr>
+</table>
+<div class="foot"><p class="note">Las 3 reglas aplicadas al mes completo dan 36 avisos (python app/detector.py)</p></div>
+<aside>Cada hallazgo se convirtió en una regla. El simulador reproduce el mes como si los camiones enviaran datos en vivo; el detector revisa lo nuevo cada hora simulada y la página muestra los avisos. Aplicadas al mes completo, las reglas encuentran justo los equipos de los hallazgos, en 36 avisos. Para usarlo en vivo bastaría reemplazar el simulador por la entrada real de datos. Revisar los avisos de CF06 antes de la entrevista, por si son falsos positivos.</aside>
+</section>

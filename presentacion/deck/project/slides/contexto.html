@@ -1,0 +1,32 @@
+<section id="contexto" class="foot-pad" lang="es" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Los datos</p>
+<h2>Dos fuentes de datos, 6 camiones, un mes</h2>
+</div>
+<div class="cards">
+<div class="card rise" style="--i:0">
+<p class="card-num">Ciclos</p>
+<p class="stat">8.747 viajes</p>
+<p class="card-text">Un registro por viaje: pala, carguío, destino, toneladas registradas y toneladas medidas.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="card-num">Telemetría</p>
+<p class="stat">2,26 millones de lecturas</p>
+<p class="card-text">Una lectura cada pocos segundos: posición, velocidad, caudal y contador de combustible.</p>
+</div>
+</div>
+<p class="small strong">Cómo trabajé</p>
+<div class="flow">
+<p class="step">Ingreso al servidor</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step">Base de datos</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step">Exportación a CSV</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step step-on">Análisis (EDA)</p>
+<x-shape kind="arrow-right" class="flow-arrow"></x-shape>
+<p class="step step-on">Monitor</p>
+</div>
+<div class="foot"><p class="note">La base no trae descripciones ni unidades: el significado de cada columna lo deduje por su nombre.</p></div>
+<aside>Dos fuentes: ciclos, un registro por viaje, y telemetría, lecturas cada pocos segundos. Antes de buscar hallazgos revisé si se podía confiar en los datos: tipos, vacíos y duplicados. No había duplicados, y unifiqué el nombre de los camiones entre ambas tablas (CA-01 frente a CA01). Aclarar que las unidades son supuestas porque la base no las trae.</aside>
+</section>

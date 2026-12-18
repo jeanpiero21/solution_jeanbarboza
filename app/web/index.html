@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor de datos de acarreo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cabecera">
+  <div>
+    <h1>Monitor de datos de acarreo</h1>
+    <p>Avisa cuando un dato del camión deja de ser creíble.</p>
+  </div>
+  <dl class="marcadores">
+    <div><dt>Lecturas en la base</dt><dd id="lecturas">0</dd></div>
+    <div><dt>Viajes en la base</dt><dd id="viajes">0</dd></div>
+    <div class="hora"><dt id="situacion">Conectando</dt><dd id="reloj">Sin datos</dd></div>
+  </dl>
+</header>
+
+<section class="mes" aria-label="Actividad del mes">
+  <div class="controles">
+    <button type="button" class="principal" id="simular">Iniciar simulación</button>
+    <button type="button" id="completar">Cargar todo el mes</button>
+    <button type="button" id="reiniciar">Vaciar la base</button>
+    <label>Velocidad
+      <select id="velocidad">
+        <option value="1">1 hora por segundo</option>
+        <option value="6">6 horas por segundo</option>
+        <option value="12" selected>12 horas por segundo</option>
+        <option value="24">1 día por segundo</option>
+        <option value="48">2 días por segundo</option>
+      </select>
+    </label>
+    <label class="marca"><input type="checkbox" id="pausar"> Pausar en cada aviso</label>
+    <ul class="leyenda" id="leyenda"></ul>
+  </div>
+  <div class="cinta" id="cinta"></div>
+</section>
+
+<main class="cuerpo">
+  <section class="evidencia" id="evidencia" aria-live="off"></section>
+
+  <section class="registro" aria-label="Registro de avisos">
+    <div class="registro-titulo">
+      <h2>Registro de avisos</h2>
+      <a href="/api/avisos.csv" download>Descargar CSV</a>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div class="tabla">
+      <table>
+        <thead><tr><th>Detectado</th><th>Equipo</th><th>Qué pasó</th><th>Estado</th></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <p class="vacio" id="vacio" hidden></p>
+    </div>
+  </section>
+</main>
+
+<div class="emergentes" id="emergentes" role="status" aria-live="polite"></div>
+<div class="globo" id="globo" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<section id="combustible" class="foot-pad" lang="es" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Falla 3 · Combustible</p>
+<h2>En CA13 y CA23 el contador no cuadra</h2>
+</div>
+<img src="/_blob/0b5f9c630b48fa56a2a187eb395a7a06" alt="Tres gráficos de combustible acumulado en el mes. En CA24 lo que subió el contador y el caudal por tiempo casi coinciden: 21.200 frente a 21.700 unidades. En CA13 el contador llega a 89.000 frente a 21.000 del caudal. En CA23, 22.900 frente a 11.200." style="width:1440px; height:538px; object-fit:contain; align-self:center">
+<div class="cards">
+<p class="small rise" style="--i:0; flex:1"><b>CA13:</b> el contador sube 4,2 veces lo que marca el caudal, con saltos de hasta 2 millones.</p>
+<p class="small rise" style="--i:1; flex:1"><b>CA23:</b> sube el doble, con un salto a −590.000; parece medir en otra unidad.</p>
+<p class="small rise" style="--i:2; flex:1"><b>CA01, CA03 y CA24</b> cuadran (2 % o menos). CA04 también, pero solo porque sus dos sensores se detienen.</p>
+</div>
+<div class="foot"><p class="note">Fuente: telemetria.csv · caudal × tiempo entre lecturas seguidas (huecos de más de 3 min fuera), contador sin saltos</p></div>
+<aside>Si los dos sensores miden bien, lo que sube el contador de combustible tiene que ser igual al caudal multiplicado por el tiempo. En CA24, CA01 y CA03 cuadra casi exacto, lo que valida el método. CA04 también da 1, pero solo porque el caudal y el contador se detienen juntos el 27 de agosto. En CA13 y CA23 no: el contador tiene saltos imposibles, y aun quitando los saltos sube 4,2 y 2 veces lo que dice el caudal. En CA23 probé convertir el contador a galones y la serie queda continua, lo que apunta a un problema de unidad o calibración.</aside>
+</section>
