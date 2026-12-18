@@ -2,6 +2,18 @@
 
 Un mes de datos (15 de agosto al 14 de septiembre de 2026) de 6 camiones de acarreo: 8.747 viajes y 2,26 millones de lecturas de telemetría.
 
+## Resumen ejecutivo
+
+**Presentación de los hallazgos: [infografia.pdf](infografia.pdf)** (8 diapositivas).
+
+En un mes de datos encontré tres fallas que la operación no estaba viendo:
+
+1. **Caudal de combustible inconsistente.** El camión CA04 sigue trabajando desde el 27 de agosto, pero su caudal marca 0: son 430 h sin medir consumo. Además, CA13 registra caudales negativos, que son imposibles.
+2. **Carga baja en la pala FR01 (Botadero Ripios).** El 59 % de sus viajes pesa menos de lo registrado y el 39 % pesa menos de 200 t, cuando el resto de las palas carga unas 237 t. Equivale a unos 79 viajes de más en el mes.
+3. **Contador de combustible descuadrado.** En CA13 y CA23 el contador de combustible marca 4,2 y 2 veces lo que pasó por el caudal.
+
+Para que la operación actúe a tiempo, construí un monitor que revisa los datos cada hora y avisa cuando aparece alguna de estas fallas.
+
 ## Resultados
 
 ### Qué encontré
@@ -98,6 +110,14 @@ El monitor revisa los datos cada hora y avisa cuando una lectura deja de ser cre
 datos del mes  →  simulador (hace de camiones)  →  monitor.db  →  detector, cada hora  →  página web
 ```
 
+**Lo que ve el usuario.** Arriba, la actividad de cada camión durante el mes, con los avisos marcados encima (rojo: caudal en cero; amarillo: combustible no cuadra; morado: peso no coincide). Abajo a la izquierda, el aviso elegido: qué pasó, desde cuándo, **qué hacer** y el gráfico que lo respalda. Abajo a la derecha, el registro de avisos, que se puede marcar como revisado con una nota y descargar en CSV.
+
+![Monitor: vista general con el aviso de caudal en cero de CA04](graficos/monitor_general.png)
+
+Un aviso de peso de FR01: los viajes del aviso, con el peso registrado (círculo vacío) y el medido (punto), y la acción sugerida.
+
+![Monitor: aviso de peso no coincide en FR01](graficos/monitor_peso.png)
+
 Aplicadas al mes completo, las reglas encuentran justo los equipos de los hallazgos. El simulador reproduce el mes como si los camiones enviaran datos en vivo; para usarlo en una mina real bastaría con reemplazarlo por la entrada real de datos. Detalles en [app/README.md](app/README.md).
 
 **Límite:** los umbrales de las reglas los elegí con este mismo mes; hay que probarlos con datos nuevos.
@@ -144,7 +164,7 @@ Convertí cada hallazgo en una regla y construí el monitor ([app/](app/)).
 
 ### 6. Presentación
 
-Ordené los hallazgos en una presentación ([enlace](https://claude.ai/artifact/VUpWYQ8jKnS4aKW1eAwXhg)).
+Ordené los hallazgos en una presentación: [infografia.pdf](infografia.pdf).
 
 El uso de IA en cada paso está detallado en [IA.md](IA.md).
 
@@ -178,5 +198,6 @@ graficos/         gráficos exportados por el notebook
 app/              monitor: simulador, detector, servidor y página web
 presentacion/     gráficos de la presentación y el script que los genera
 README.md         este documento
+infografia.pdf    presentación de los hallazgos
 IA.md             qué me dio la IA y qué corregí
 ```
