@@ -50,7 +50,7 @@ Al separar los viajes por pala, la cima corta es casi toda de **FR01, que carga 
 
 Si los dos sensores miden bien, lo que suma el contador de combustible tiene que ser igual al caudal acumulado en el tiempo (caudal × horas). Los comparé en los mismos tramos: lecturas seguidas a menos de 3 minutos y con caudal registrado.
 
-| Camión | Horas con datos | Caudal acumulado (volumen) | Subida del contador de combustible (volumen) | Coeficiente contador de combustible / caudal | Saltos del contador de combustible descartados |
+| Camión | Horas con datos | Caudal acumulado [L³] | Subida del contador de combustible [L³] | Coeficiente contador de combustible / caudal | Saltos del contador de combustible descartados |
 |---|---|---|---|---|---|
 | CA01 | 590 | 19.675 | 19.386 | 0,99 | 0 |
 | CA03 | 255 | 8.515 | 8.378 | 0,98 | 0 |
@@ -59,7 +59,7 @@ Si los dos sensores miden bien, lo que suma el contador de combustible tiene que
 | **CA13** | 545 | 21.061 | 89.240 | **4,24** | 15 |
 | **CA23** | 478 | 11.249 | 22.868 | **2,03** | 3 |
 
-- **Unidades:** la base no trae unidades, así que los volúmenes están en la unidad del sensor. Si el caudal se mide en litros por hora, las dos columnas de volumen están en litros.
+- **Unidades:** la base no trae unidades, así que uso su dimensión (L = longitud, T = tiempo): caudal [L³/T], volumen de combustible [L³] y velocidad [L/T]. Los valores están en la unidad que entrega cada sensor.
 - **Coeficiente:** lo que suma el contador de combustible dividido entre el caudal acumulado. En un camión sano es cercano a 1.
 - **Saltos descartados:** cambios del contador de combustible de más de 100 unidades entre dos lecturas seguidas (segundos), físicamente imposibles. CA13 llega a saltar a unos 2 millones.
 - **Por qué los valores son menores que el avance total del contador de combustible:** solo cuentan las horas con datos de los dos sensores, de las 744 h del mes. Los huecos sin datos y los saltos quedan fuera, para que la comparación sea justa.

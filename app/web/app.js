@@ -53,7 +53,7 @@ let cinta = null;
 /* Dibuja el marco vacío. Las horas se agregan después, a medida que llegan. */
 function armarCinta() {
   const ancho = $("cinta").clientWidth, camiones = Object.keys(estado.horas);
-  const columnas = ancho < 760 ? [] : [["velocidad", "Velocidad"], ["caudal", "Caudal"], ["combustible", "Contador"]];
+  const columnas = ancho < 760 ? [] : [["velocidad", "Vel. [L/T]"], ["caudal", "Caudal [L³/T]"], ["combustible", "Contador [L³]"]];
   const derecha = columnas.length * 78, util = ancho - MARGEN - derecha - (derecha ? 12 : 0);
   const filas = [...camiones, "Palas"], alto = filas.length * FILA + 42;
   const x = (ms) => MARGEN + (ms - estado.inicio) / (estado.fin - estado.inicio) * util;
@@ -206,8 +206,8 @@ function graficosCamion(camion) {
   const movimiento = graficoTiempo({
     ejeDerecho: true, marcas: marcas.filter((m) => m.tipo === "caudal_cero"),
     series: [
-      { nombre: "Caudal", color: color("caudal"), max: 100, puntos: bloques(horas, 6, (h) => h.caudal), etiqueta: seisHoras },
-      { nombre: "Velocidad", color: color("velocidad"), max: 30, puntos: bloques(horas, 6, (h) => h.velocidad) },
+      { nombre: "Caudal [L³/T]", color: color("caudal"), max: 100, puntos: bloques(horas, 6, (h) => h.caudal), etiqueta: seisHoras },
+      { nombre: "Velocidad [L/T]", color: color("velocidad"), max: 30, puntos: bloques(horas, 6, (h) => h.velocidad) },
     ],
   });
 
@@ -221,15 +221,15 @@ function graficosCamion(camion) {
   const consumo = graficoTiempo({
     alto: 170, marcas: marcas.filter((m) => m.tipo === "combustible"),
     series: [
-      { nombre: "Según el contador", color: color("contador"), max, puntos: contador, etiqueta: dia },
-      { nombre: "Según el caudal", color: color("caudal"), max, puntos: caudal },
+      { nombre: "Contador de combustible [L³/T]", color: color("contador"), max, puntos: contador, etiqueta: dia },
+      { nombre: "Caudal integrado [L³/T]", color: color("caudal"), max, puntos: caudal },
     ],
   });
   return [
-    marco("¿Gasta cuando se mueve?", [["Caudal (eje izquierdo)", color("caudal")], ["Velocidad (eje derecho)", color("velocidad")]],
+    marco("Caudal y velocidad, promedio cada 6 horas", [["Caudal [L³/T] (eje izquierdo)", color("caudal")], ["Velocidad [L/T] (eje derecho)", color("velocidad")]],
       movimiento, "Promedio cada 6 horas. Donde la línea se corta, el camión no mandó datos."),
-    marco("¿El contador y el caudal cuentan lo mismo?", [["Según el contador", color("contador")], ["Según el caudal", color("caudal")]],
-      consumo, "Consumo promedio por hora, día a día. Si las dos líneas van juntas, el medidor es confiable."
+    marco("Consumo diario: contador de combustible frente a caudal integrado", [["Contador de combustible", color("contador")], ["Caudal integrado", color("caudal")]],
+      consumo, "Consumo promedio por hora [L³/T], día a día. Si las dos líneas van juntas, el medidor es confiable."
         + (saltos ? ` No se dibujan ${saltos} ${saltos === 1 ? "hora" : "horas"} en que el contador saltó de golpe.` : "")),
   ];
 }
@@ -268,8 +268,8 @@ async function graficoPeso(aviso) {
     if (x2 - x1 > nombre.length * 6.4) svg.append(nodo("text", { x: (x1 + x2) / 2, y: alto - abajo + 26, "text-anchor": "middle" }, nombre));
     i = j + 1;
   }
-  return marco("Lo registrado contra lo medido, viaje por viaje",
-    [["Registrado (toneladas)", color("registrado"), "anillo"], ["Medido (toneladas_reales)", color("medido"), "punto"]],
+  return marco("Peso registrado frente a peso medido, por viaje",
+    [["Peso registrado, t (toneladas)", color("registrado"), "anillo"], ["Peso medido, t (toneladas_reales)", color("medido"), "punto"]],
     svg, "Los viajes del aviso van resaltados. Los demás son de la misma pala, unas 6 horas antes y después. Abajo, el destino de cada tanda.");
 }
 
